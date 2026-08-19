@@ -54,7 +54,11 @@ textarea:focus { border-color: var(--gold-dim); }
 .send-btn:disabled { background: var(--gold-dim); cursor: not-allowed; opacity: 0.6; }
 .send-btn svg { width: 18px; height: 18px; fill: var(--navy); }
 .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
-@media (max-width: 480px) { .bubble { max-width: 90%; } .chip { font-size: 11px; padding: 5px 11px; } }
+.operator-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 20px; border: 1px solid #3ecf8e55; background: #3ecf8e18; color: #6fe0ac; font-size: 12px; font-family: 'DM Sans', sans-serif; text-decoration: none; white-space: nowrap; flex-shrink: 0; transition: background 0.15s; }
+.operator-btn:hover { background: #3ecf8e2e; }
+.operator-btn svg { width: 14px; height: 14px; fill: #6fe0ac; flex-shrink: 0; }
+.bubble a { color: var(--gold-light); text-decoration: underline; }
+@media (max-width: 480px) { .bubble { max-width: 90%; } .chip { font-size: 11px; padding: 5px 11px; } .header-text p { display: none; } }
 </style>
 </head>
 <body>
@@ -67,6 +71,10 @@ textarea:focus { border-color: var(--gold-dim); }
 <h1>Asistente — Junta Médica PFA</h1>
 <p>División Junta Permanente de Reconocimientos Médicos · SODI 188</p>
 </div>
+<a class="operator-btn" href="https://wa.me/5491137000696" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.07-1.32C8.53 21.5 10.22 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.25-.45.07-1.02.1-1.65-.1-.38-.12-.87-.28-1.5-.55-2.64-1.14-4.36-3.8-4.5-3.98-.13-.18-1.08-1.44-1.08-2.75 0-1.3.68-1.94.92-2.2.24-.27.53-.33.7-.33h.5c.16 0 .38-.03.58.45.22.53.75 1.83.82 1.96.07.13.11.28.02.46-.09.18-.14.28-.27.43-.13.16-.28.35-.4.47-.13.13-.27.27-.12.53.16.27.7 1.17 1.52 1.9 1.05.94 1.93 1.23 2.2 1.37.27.13.43.11.6-.07.16-.18.68-.8.87-1.07.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.44.2.5.31.07.11.07.65-.14 1.27z"/></svg>
+Operador
+</a>
 <div class="status-dot"></div>
 </header>
 
@@ -152,7 +160,11 @@ av.className = `avatar ${who}`;
 av.textContent = who === 'bot' ? 'JM' : 'Vos';
 const bub = document.createElement('div');
 bub.className = `bubble ${who}`;
+if (who === 'bot') {
+bub.innerHTML = linkify(text);
+} else {
 bub.textContent = text;
+}
 row.appendChild(av);
 row.appendChild(bub);
 wrap.appendChild(row);
@@ -174,6 +186,15 @@ row.appendChild(bub);
 wrap.appendChild(row);
 wrap.scrollTop = wrap.scrollHeight;
 return row;
+}
+
+function escapeHtml(str) {
+return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function linkify(text) {
+const escaped = escapeHtml(text);
+return escaped.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 }
 
 function useChip(el) {
